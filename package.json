@@ -1,0 +1,52 @@
+{
+  "name": "@rpk/saja-3d-mapcomponent",
+  "author": "Aso Vaisi",
+  "version": "0.2.5",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": " vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@types/geojson": "file:local-packages/types-geojson-7946.0.16.tgz",
+    "axios": "1.12.2",
+    "cesium": "1.133.0",
+    "convex-hull": "1.0.3",
+    "dxf-parser": "1.1.2",
+    "file-saver": "2.0.5",
+    "jszip": "3.10.1",
+    "lucide-react": "0.263.0",
+    "ol": "10.6.1",
+    "pako": "2.1.0",
+    "proj4": "2.19.10",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "shp-write": "0.3.2",
+    "shpjs": "6.2.0",
+    "vite-plugin-cesium": "1.2.23"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.33.0",
+    "@tailwindcss/cli": "4.1.13",
+    "@tailwindcss/vite": "4.1.15",
+    "@types/file-saver": "2.0.7",
+    "@types/jszip": "3.4.0",
+    "@types/node": "24.5.1",
+    "@types/pako": "2.0.4",
+    "@types/react": "17.0.88",
+    "@types/react-dom": "17.0.26",
+    "@types/shpjs": "3.4.7",
+    "@vitejs/plugin-react": "5.0.0",
+    "eslint": "9.33.0",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "eslint-plugin-react-refresh": "0.4.20",
+    "globals": "16.3.0",
+    "tailwindcss": "4.1.13",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.39.1",
+    "vite": "7.1.9",
+    "vite-plugin-lib-inject-css": "2.2.2"
+  }
+}

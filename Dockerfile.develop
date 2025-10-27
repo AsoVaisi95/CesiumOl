@@ -1,0 +1,41 @@
+# Stage 1: Build React App
+FROM node:18 AS build
+
+# This allows flexibility for different build scripts (e.g., 'build', 'build:prod').
+ARG NPM_RUN_COMMAND=build
+ENV NODE_TLS_REJECT_UNAUTHORIZED=0
+
+
+# Set the working directory inside the container.
+WORKDIR /app
+
+# Copy package.json and package-lock.json first to leverage Docker cache.
+COPY package.json package-lock.json ./
+
+# Install project dependencies.
+RUN npm install
+
+# Copy the rest of the application source code.
+COPY . .
+
+# Remove the dist directory if it exists, before building.
+RUN rm -rf dist
+
+# The output of the build (e.g., compiled JavaScript, CSS, HTML) will be placed in the 'dist' directory.
+RUN npm run ${NPM_RUN_COMMAND}
+
+# Stage 2: Serve with Nginx
+FROM nginx:alpine
+
+# Copy the built React application from the 'build' stage into Nginx's default web root.
+# This path (/usr/share/nginx/html) is where Nginx looks for static files to serve.
+COPY --from=build /app/dist /usr/share/nginx/html
+
+# Copy the custom Nginx configuration file.
+# This file will configure Nginx to correctly serve the React app, especially for client-side routing.
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
+# 'daemon off;' ensures Nginx runs as the main process, which is necessary for Docker containers.
+CMD ["nginx", "-g", "daemon off;"]
